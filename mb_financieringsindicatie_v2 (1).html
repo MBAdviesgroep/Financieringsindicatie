@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MB Adviesgroep — Financieringsindicatie</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:       #1B597B;
+  --blue-deep:  #134460;
+  --blue-faint: #f0f5f8;
+  --orange:     #E26836;
+  --dark:       #342C21;
+  --ink:        #1C1C1C;
+  --ink-2:      #4A4A4A;
+  --ink-3:      #7A7A7A;
+  --ink-4:      #A8A8A8;
+  --surface:    #FFFFFF;
+  --page:       #F2F0ED;
+  --rule:       #E8E4DF;
+  --green:      #2E7D52;
+  --green-bg:   #EEF6F1;
+  --amber:      #8A6000;
+  --amber-bg:   #FBF4E3;
+  --red:        #8B2828;
+  --red-bg:     #FBF0F0;
+  --f: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.05);
+}
+
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: var(--f);
+  background: var(--page);
+  min-height: 100vh;
+  padding: 48px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--ink);
+}
+
+/* ─────────────────────────────────────────
+   CARD SHELL
+───────────────────────────────────────── */
+.card {
+  width: 100%;
+  max-width: 700px;
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+/* ─────────────────────────────────────────
+   HEADER
+───────────────────────────────────────── */
+.hdr {
+  background: var(--blue);
+  padding: 24px 36px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+.hdr::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--orange);
+}
+.logo-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.logo-mb {
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+.logo-sub {
+  font-size: 8.5px;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.hdr-meta {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hdr-meta-tag {
+  font-size: 8px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.hdr-meta-title {
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.6);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 0.2px;
+}
+
+/* ─────────────────────────────────────────
+   BODY
+───────────────────────────────────────── */
+.body {
+  padding: 40px 36px 44px;
+}
+
+/* Section header */
+.sec {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.sec-line {
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+.sec-label {
+  font-size: 9.5px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ─────────────────────────────────────────
+   FORM GRID
+───────────────────────────────────────── */
+.fgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 28px;
+  margin-bottom: 32px;
+}
+.field {}
+.field label {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 8px;
+}
+.finput {
+  width: 100%;
+  height: 44px;
+  background: var(--page);
+  border: none;
+  border-radius: var(--r-sm);
+  padding: 0 14px;
+  font-size: 13.5px;
+  font-family: var(--f);
+  color: var(--ink);
+  font-weight: 400;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background 0.15s, box-shadow 0.15s;
+  box-shadow: inset 0 0 0 1px transparent;
+}
+.finput::placeholder { color: var(--ink-4); font-weight: 300; }
+.finput:hover {
+  background: #ECEAE6;
+}
+.finput:focus {
+  outline: none;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--blue), 0 0 0 3px rgba(27,89,123,0.07);
+}
+select.finput {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5' viewBox='0 0 9 5'%3E%3Cpath d='M0 0l4.5 5L9 0z' fill='%23A8A8A8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+  color: var(--ink);
+}
+select.finput:invalid,
+select.finput option[value=''] { color: var(--ink-4); }
+
+/* ─────────────────────────────────────────
+   BUTTON
+───────────────────────────────────────── */
+.btn-wrap {
+  margin-top: 4px;
+}
+.btn {
+  width: 100%;
+  height: 50px;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-family: var(--f);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.btn:hover { background: var(--blue-deep); }
+.btn:active { transform: scale(0.998); }
+.btn-arrow {
+  width: 16px;
+  height: 16px;
+  opacity: 0.6;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.btn:hover .btn-arrow { transform: translateX(3px); opacity: 1; }
+
+/* Error */
+.err {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: var(--red-bg);
+  border-radius: var(--r-sm);
+  font-size: 12.5px;
+  color: var(--red);
+  display: none;
+  font-weight: 400;
+  letter-spacing: 0.1px;
+}
+.err.on { display: block; }
+
+/* ─────────────────────────────────────────
+   RESULT SECTION
+───────────────────────────────────────── */
+.result { display: none; }
+.result.on { display: block; }
+
+.divider {
+  height: 1px;
+  background: var(--rule);
+  margin: 40px 0;
+}
+
+.intro-text {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--ink-2);
+  line-height: 1.85;
+  margin-bottom: 36px;
+  letter-spacing: 0.1px;
+}
+
+/* ─────────────────────────────────────────
+   KPI PANEL
+───────────────────────────────────────── */
+.kpi-panel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 32px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.kpi-cell {
+  background: var(--surface);
+  padding: 24px 22px 22px;
+  position: relative;
+}
+.kpi-cell:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 20%; bottom: 20%;
+  width: 1px;
+  background: var(--rule);
+}
+.kpi-cell:first-child { border-radius: var(--r-md) 0 0 var(--r-md); }
+.kpi-cell:last-child  { border-radius: 0 var(--r-md) var(--r-md) 0; }
+.kpi-cell::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--rule);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+}
+.kpi-cell:first-child::before { background: var(--blue); }
+.kpi-cell:nth-child(2)::before { background: var(--orange); }
+.kpi-cell:last-child::before { background: var(--blue); }
+
+.kpi-lbl {
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  font-weight: 500;
+  margin-bottom: 12px;
+  display: block;
+}
+.kpi-num {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--blue);
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+.kpi-num.warn { color: var(--orange); }
+.kpi-sub {
+  font-size: 11px;
+  color: var(--ink-4);
+  margin-top: 8px;
+  font-weight: 300;
+  line-height: 1.4;
+}
+
+/* Financierbaarheid badge */
+.fin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0;
+  margin-top: 4px;
+}
+.fin-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.b-hoog  { color: var(--green); }
+.b-hoog  .fin-dot { background: var(--green); }
+.b-gemiddeld { color: var(--amber); }
+.b-gemiddeld .fin-dot { background: #E0A020; }
+.b-laag  { color: var(--red); }
+.b-laag  .fin-dot { background: var(--red); }
+
+/* ─────────────────────────────────────────
+   PUNTEN GRID
+───────────────────────────────────────── */
+.punten-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.punten-block {
+  background: var(--page);
+  border-radius: var(--r-md);
+  padding: 22px 20px;
+}
+.punten-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.punten-icon {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.icon-green { background: var(--green); }
+.icon-orange { background: var(--orange); }
+.punten-title {
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.punten-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.punten-list li {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.65;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 400;
+  letter-spacing: 0.05px;
+}
+.punten-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.punten-list li:first-child { padding-top: 0; }
+
+/* ─────────────────────────────────────────
+   RENTE STRIP
+───────────────────────────────────────── */
+.rente-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  background: var(--blue-faint);
+  border-radius: var(--r-md);
+  margin-bottom: 32px;
+}
+.rente-left {}
+.rente-lbl {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue);
+  font-weight: 500;
+  margin-bottom: 8px;
+  opacity: 0.7;
+}
+.rente-num {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--blue);
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+.rente-right {
+  text-align: right;
+}
+.rente-factors {
+  font-size: 11px;
+  color: var(--blue);
+  opacity: 0.5;
+  line-height: 1.9;
+  font-weight: 300;
+  font-style: italic;
+}
+
+/* ─────────────────────────────────────────
+   CONCLUSIE
+───────────────────────────────────────── */
+.conclusie-wrap {
+  margin-bottom: 20px;
+}
+.conclusie-inner {
+  background: var(--surface);
+  border-radius: var(--r-md);
+  border-top: 3px solid var(--orange);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.conclusie-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px 14px;
+  border-bottom: 1px solid var(--rule);
+  background: #fdf9f7;
+}
+.conclusie-eyebrow {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--orange);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.conclusie-eyebrow::before {
+  content: '';
+  width: 14px;
+  height: 2px;
+  background: var(--orange);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.conclusie-tag {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  font-weight: 400;
+}
+.conclusie-body {
+  padding: 22px 28px 26px;
+}
+.conclusie-txt {
+  font-size: 14.5px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.85;
+  letter-spacing: 0.05px;
+}
+
+/* ─────────────────────────────────────────
+   CTA
+───────────────────────────────────────── */
+.cta-block {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 22px 24px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--rule);
+  margin-bottom: 24px;
+}
+.cta-accent {
+  width: 2px;
+  background: var(--orange);
+  border-radius: 2px;
+  flex-shrink: 0;
+  align-self: stretch;
+  min-height: 32px;
+}
+.cta-text {
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.75;
+  font-weight: 300;
+}
+.cta-text strong {
+  font-weight: 500;
+  color: var(--dark);
+}
+
+/* ─────────────────────────────────────────
+   DISCLAIMER
+───────────────────────────────────────── */
+.disclaimer {
+  font-size: 10.5px;
+  color: var(--ink-4);
+  line-height: 1.7;
+  font-weight: 300;
+  text-align: center;
+  letter-spacing: 0.1px;
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 580px) {
+  body { padding: 0 0 60px; }
+  .card { border-radius: 0; box-shadow: none; }
+  .hdr { padding: 20px 24px; }
+  .body { padding: 28px 24px 36px; }
+  .fgrid { grid-template-columns: 1fr; gap: 16px; }
+  .kpi-panel { grid-template-columns: 1fr; }
+  .kpi-cell:not(:last-child)::after { display: none; }
+  .kpi-cell:first-child { border-radius: var(--r-md) var(--r-md) 0 0; }
+  .kpi-cell:last-child  { border-radius: 0 0 var(--r-md) var(--r-md); }
+  .punten-grid { grid-template-columns: 1fr; }
+  .rente-strip { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .rente-right { display: none; }
+  .conclusie-inner { padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- ── Header ── -->
+  <div class="hdr">
+    <div class="logo-group">
+      <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Grote buitenboog -->
+        <path d="M6 30 L6 21 Q6 7 23 7 Q40 7 40 21 L40 30" stroke="white" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- Binnenste boog -->
+        <path d="M12 30 L12 22 Q12 14 23 14 Q34 14 34 22 L34 30" stroke="rgba(255,255,255,0.38)" stroke-width="1.1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- Verticale raamverdelers -->
+        <line x1="17.5" y1="14.5" x2="17.5" y2="30" stroke="rgba(255,255,255,0.22)" stroke-width="0.9"/>
+        <line x1="23"   y1="12"   x2="23"   y2="30" stroke="rgba(255,255,255,0.22)" stroke-width="0.9"/>
+        <line x1="28.5" y1="14.5" x2="28.5" y2="30" stroke="rgba(255,255,255,0.22)" stroke-width="0.9"/>
+        <!-- Horizontale dorpellijnen -->
+        <line x1="12" y1="20" x2="34" y2="20" stroke="rgba(255,255,255,0.18)" stroke-width="0.9"/>
+        <line x1="12" y1="25" x2="34" y2="25" stroke="rgba(255,255,255,0.18)" stroke-width="0.9"/>
+        <!-- Pilasters links -->
+        <path d="M6 21 L2 21 L2 30 L6 30" stroke="white" stroke-width="1.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- Pilasters rechts -->
+        <path d="M40 21 L44 21 L44 30 L40 30" stroke="white" stroke-width="1.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- Sokkellijnen -->
+        <line x1="2"  y1="30" x2="44" y2="30" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="0"  y1="33" x2="46" y2="33" stroke="rgba(255,255,255,0.25)" stroke-width="1" stroke-linecap="round"/>
+        <!-- Bekroning spil + bol -->
+        <line x1="23" y1="7" x2="23" y2="3" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="23" cy="2.2" r="2" fill="white"/>
+      </svg>
+      <div class="logo-text">
+        <span class="logo-mb">MB</span>
+        <span class="logo-sub">Adviesgroep</span>
+      </div>
+    </div>
+    <div class="hdr-meta">
+      <span class="hdr-meta-tag">Vastgoedfinanciering</span>
+      <span class="hdr-meta-title">Financieringsindicatie</span>
+    </div>
+  </div>
+
+  <!-- ── Body ── -->
+  <div class="body">
+
+    <!-- Form section header -->
+    <div class="sec">
+      <span class="sec-label">Klantprofiel</span>
+      <div class="sec-line"></div>
+    </div>
+
+    <!-- Form -->
+    <div class="fgrid">
+      <div class="field">
+        <label for="tk">Type klant</label>
+        <select class="finput" id="tk">
+          <option value="">Selecteer</option>
+          <option value="particulier">Particulier</option>
+          <option value="ondernemer">Ondernemer / ZZP</option>
+          <option value="bv">BV / vennootschap</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="doel">Doel financiering</label>
+        <select class="finput" id="doel">
+          <option value="">Selecteer</option>
+          <option value="aankoop">Aankoop</option>
+          <option value="herfinanciering">Herfinanciering</option>
+          <option value="overwaarde">Opname overwaarde</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="tv">Type vastgoed</label>
+        <select class="finput" id="tv">
+          <option value="">Selecteer</option>
+          <option value="eigen woning">Eigen woning</option>
+          <option value="verhuur">Verhuurde woning (buy-to-let)</option>
+          <option value="commercieel">Commercieel vastgoed</option>
+          <option value="recreatie">Recreatievastgoed</option>
+          <option value="horeca">Horeca</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="loc">Locatie vastgoed</label>
+        <input class="finput" id="loc" type="text" placeholder="bijv. Amsterdam">
+      </div>
+      <div class="field">
+        <label for="waarde">Marktwaarde vastgoed</label>
+        <input class="finput" id="waarde" type="number" placeholder="€ 450.000" min="0">
+      </div>
+      <div class="field">
+        <label for="lening">Gewenste lening</label>
+        <input class="finput" id="lening" type="number" placeholder="€ 315.000" min="0">
+      </div>
+      <div class="field">
+        <label for="schuld">Huidige schuld</label>
+        <input class="finput" id="schuld" type="number" placeholder="€ 0" min="0">
+      </div>
+      <div class="field">
+        <label for="ink">Jaarinkomen / winst</label>
+        <input class="finput" id="ink" type="number" placeholder="€ 85.000" min="0">
+      </div>
+      <div class="field">
+        <label for="huur">Huurinkomsten per jaar</label>
+        <input class="finput" id="huur" type="number" placeholder="Optioneel">
+      </div>
+      <div class="field">
+        <label for="erv">Vastgoedervaring</label>
+        <select class="finput" id="erv">
+          <option value="">Selecteer</option>
+          <option value="geen">Geen (eerste object)</option>
+          <option value="beperkt">Beperkt (1–2 objecten)</option>
+          <option value="ervaren">Ervaren (3+ objecten)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="btn-wrap">
+      <button class="btn" onclick="run()">
+        Indicatie opstellen
+        <svg class="btn-arrow" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="err" id="err">Vul ten minste type klant, doel, vastgoedtype, marktwaarde, gewenste lening en jaarinkomen in.</div>
+
+    <!-- ── Result ── -->
+    <div class="result" id="res">
+      <div class="divider"></div>
+
+      <div class="sec">
+        <span class="sec-label">Financieringsindicatie</span>
+        <div class="sec-line"></div>
+      </div>
+
+      <p class="intro-text" id="intro"></p>
+
+      <!-- KPI panel -->
+      <div class="kpi-panel">
+        <div class="kpi-cell">
+          <span class="kpi-lbl">Loan-to-Value</span>
+          <div class="kpi-num" id="kLtv">—</div>
+          <div class="kpi-sub" id="kLtvNote"></div>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-lbl">Financierbaarheid</span>
+          <div id="kFinWrap"></div>
+          <div class="kpi-sub" id="kFinNote"></div>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-lbl">Lastenquote</span>
+          <div class="kpi-num" id="kDsr">—</div>
+          <div class="kpi-sub">Jaarlasten t.o.v. inkomen</div>
+        </div>
+      </div>
+
+      <!-- Sterke punten / aandachtspunten -->
+      <div class="punten-grid">
+        <div class="punten-block">
+          <div class="punten-head">
+            <span class="punten-icon icon-green"></span>
+            <span class="punten-title">Sterke punten</span>
+          </div>
+          <ul class="punten-list" id="sterke"></ul>
+        </div>
+        <div class="punten-block">
+          <div class="punten-head">
+            <span class="punten-icon icon-orange"></span>
+            <span class="punten-title">Aandachtspunten</span>
+          </div>
+          <ul class="punten-list" id="aandacht"></ul>
+        </div>
+      </div>
+
+      <!-- Rente -->
+      <div class="rente-strip">
+        <div class="rente-left">
+          <div class="rente-lbl">Rente-indicatie</div>
+          <div class="rente-num" id="renteNum">—</div>
+        </div>
+        <div class="rente-right">
+          <div class="rente-factors">
+            Afhankelijk van dossierkwaliteit<br>
+            vastgoedtype · klantprofiel<br>
+            actuele marktomstandigheden
+          </div>
+        </div>
+      </div>
+
+      <!-- Conclusie -->
+      <div class="conclusie-wrap">
+        <div class="conclusie-inner">
+          <div class="conclusie-header">
+            <div class="conclusie-eyebrow">Adviesmoment</div>
+            <span class="conclusie-tag">Eerste indicatie</span>
+          </div>
+          <div class="conclusie-body">
+            <p class="conclusie-txt" id="conclusieTxt"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="cta-block">
+        <div class="cta-accent"></div>
+        <p class="cta-text">Op basis van deze eerste indicatie lijkt het zinvol de mogelijkheden nader te toetsen. <strong>MB Adviesgroep</strong> begeleidt u bij de geldverstrekkersselectie en zorgt voor een dossier dat aansluit bij uw situatie en doelstelling.</p>
+      </div>
+
+      <p class="disclaimer">Deze indicatie is opgesteld op basis van de ingevoerde gegevens en geldt niet als financieringstoezegging. Aan deze berekening kunnen geen rechten worden ontleend.&ensp;·&ensp;MB Adviesgroep · Vastgoedfinanciering</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function fmt(n){return Math.round(n).toLocaleString('nl-NL');}
+function run(){
+  var tk=document.getElementById('tk').value;
+  var doel=document.getElementById('doel').value;
+  var tv=document.getElementById('tv').value;
+  var loc=document.getElementById('loc').value.trim();
+  var waarde=parseFloat(document.getElementById('waarde').value)||0;
+  var lening=parseFloat(document.getElementById('lening').value)||0;
+  var ink=parseFloat(document.getElementById('ink').value)||0;
+  var huur=parseFloat(document.getElementById('huur').value)||0;
+  var erv=document.getElementById('erv').value;
+  var err=document.getElementById('err');
+  if(!tk||!doel||!tv||!waarde||!lening||!ink){err.classList.add('on');return;}
+  err.classList.remove('on');
+  var ltv=(lening/waarde)*100;
+  var jaarLast=lening*0.005*12;
+  var effInk=ink+(huur*0.7);
+  var dsr=(jaarLast/effInk)*100;
+  var score=0;
+  if(ltv<=65)score+=3;else if(ltv<=75)score+=2;else if(ltv<=80)score+=1;
+  if(dsr<=30)score+=3;else if(dsr<=45)score+=2;else if(dsr<=60)score+=1;
+  if(erv==='ervaren')score+=2;else if(erv==='beperkt')score+=1;
+  if(huur>0)score+=1;
+  if(tk==='particulier')score+=1;
+  var fin,finCls,finNote;
+  if(score>=7){fin='Hoog';finCls='b-hoog';finNote='Meerdere geldverstrekkers kansrijk.';}
+  else if(score>=4){fin='Gemiddeld';finCls='b-gemiddeld';finNote='Gerichte aanpak bepaalt het resultaat.';}
+  else{fin='Laag';finCls='b-laag';finNote='Maatwerk en specialistische financiering vereist.';}
+  var rMin,rMax;
+  if(tv==='eigen woning'){rMin=3.9;rMax=5.1;}
+  else if(tv==='verhuur'){rMin=4.5;rMax=5.9;}
+  else if(tv==='commercieel'){rMin=5.0;rMax=6.8;}
+  else if(tv==='recreatie'){rMin=5.4;rMax=7.2;}
+  else{rMin=5.8;rMax=8.0;}
+  if(ltv>75){rMin+=0.3;rMax+=0.5;}
+  if(tk==='bv'){rMin+=0.2;rMax+=0.3;}
+  var sterke=[],aandacht=[];
+  if(ltv<=65)sterke.push('Lage LTV biedt een solide onderpandspositie.');
+  else if(ltv<=75)sterke.push('LTV bevindt zich binnen de gangbare normen.');
+  else aandacht.push('LTV van '+ltv.toFixed(1)+'% is hoog \u2014 niet alle geldverstrekkers financieren dit volledig.');
+  if(dsr<=35)sterke.push('Het inkomen draagt de gevraagde lasten ruimschoots.');
+  else if(dsr<=50)sterke.push('Lastenquote is acceptabel, afhankelijk van geldverstrekkersnormen.');
+  else aandacht.push('Lastenquote van '+dsr.toFixed(0)+'% vraagt om zorgvuldige inkomstendocumentatie.');
+  if(huur>0)sterke.push('Huurinkomsten van \u20AC\u202f'+fmt(huur)+' per jaar versterken het inkomensprofiel.');
+  if(erv==='ervaren')sterke.push('Aantoonbare vastgoedervaring werkt positief in het dossier.');
+  else if(erv==='beperkt')sterke.push('Enige ervaring met vastgoedbezit is aanwezig en weegt mee.');
+  else aandacht.push('Geen vastgoedtrack record; aanvullende zekerheden kunnen worden gevraagd.');
+  if(tk==='ondernemer'||tk==='bv')aandacht.push('Ondernemersinkomen vereist drie jaar jaarrekeningen en een accountantsverklaring.');
+  if(tv==='horeca')aandacht.push('Horecavastgoed is specialistisch; geldverstrekkersselectie is bepalend.');
+  if(tv==='recreatie')aandacht.push('Recreatievastgoed vereist specifieke geldverstrekkers met kennis van dit segment.');
+  if(tv==='commercieel')aandacht.push('Leegstandsrisico en huurcontractstabiliteit zijn relevante factoren.');
+  if(loc){
+    var groot=['amsterdam','rotterdam','utrecht','den haag','eindhoven','tilburg','groningen'];
+    if(groot.some(function(s){return loc.toLowerCase().indexOf(s)>=0;}))
+      sterke.push('Ligging in '+loc+' biedt sterke marktliquiditeit en stabiele onderpandswaarde.');
+    else
+      sterke.push('De locatie '+loc+' wordt meegewogen in de marktwaardebeoordeling.');
+  }
+  while(sterke.length<2)sterke.push('Een transparant en volledig opgebouwd dossier versnelt het acceptatieproces.');
+  while(aandacht.length<2)aandacht.push('Sluitende vastlegging van inkomen en vermogenspositie is aan te bevelen.');
+  var doelMap={aankoop:'de aankoop',herfinanciering:'de herfinanciering',overwaarde:'de opname van overwaarde'};
+  var tkMap={particulier:'particulier',ondernemer:'ondernemer',bv:'BV'};
+  var locTxt=loc?' in '+loc:'';
+  document.getElementById('intro').textContent='Onderstaande indicatie is opgesteld voor '+(doelMap[doel]||doel)+' van '+tv+locTxt+', voor een '+(tkMap[tk]||tk)+'. Het betreft een eerste globale beoordeling \u2014 geen definitieve financieringstoezegging.';
+  var ltvEl=document.getElementById('kLtv');
+  ltvEl.textContent=ltv.toFixed(1)+'%';
+  ltvEl.className='kpi-num'+(ltv>80?' warn':'');
+  document.getElementById('kLtvNote').textContent='\u20AC\u202f'+fmt(lening)+' / \u20AC\u202f'+fmt(waarde);
+  document.getElementById('kFinWrap').innerHTML='<div class="fin-badge '+finCls+'"><span class="fin-dot"></span>'+fin+'</div>';
+  document.getElementById('kFinNote').textContent=finNote;
+  var dsrEl=document.getElementById('kDsr');
+  dsrEl.textContent=dsr.toFixed(0)+'%';
+  dsrEl.className='kpi-num'+(dsr>50?' warn':'');
+  document.getElementById('renteNum').textContent=rMin.toFixed(1)+'% \u2013 '+rMax.toFixed(1)+'%';
+  document.getElementById('sterke').innerHTML=sterke.slice(0,4).map(function(p){return '<li>'+p+'</li>';}).join('');
+  document.getElementById('aandacht').innerHTML=aandacht.slice(0,4).map(function(p){return '<li>'+p+'</li>';}).join('');
+  var con;
+  if(fin==='Hoog')con='Met een LTV van '+ltv.toFixed(1)+'% en een gezonde lastenquote is dit dossier goed gepositioneerd. Er zijn naar verwachting meerdere geldverstrekkers die dit dossier willen oppakken, wat ruimte geeft voor gunstige condities.';
+  else if(fin==='Gemiddeld')con='Dit dossier is in beginsel financierbaar. Met een LTV van '+ltv.toFixed(1)+'% en een lastenquote van '+dsr.toFixed(0)+'% zijn de verhoudingen acceptabel. Een gerichte geldverstrekkersselectie is hier doorslaggevend.';
+  else con='Dit dossier kent kenmerken die maatwerk vereisen. Een LTV van '+ltv.toFixed(1)+'% en de specifieke dossierkenmerken vragen om gespecialiseerde geldverstrekkers buiten de reguliere markt.';
+  document.getElementById('conclusieTxt').textContent=con;
+  var r=document.getElementById('res');
+  r.classList.add('on');
+  r.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
