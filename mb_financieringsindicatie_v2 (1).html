@@ -793,11 +793,28 @@ select.finput option[value=''] { color: var(--ink-4); }
 </div>
 
 <script>
-function fmt(n){return Math.round(n).toLocaleString('nl-NL');}
+function fmt(n){return Math.round(n).toLocaleString('nl-NL');
+}
 async function testBackend() {
   const res = await fetch('/api/mb-test');
   const data = await res.json();
   return data;
+}
+
+async function getAIAdvies(payload) {
+  const res = await fetch('/api/mb-advies', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(payload)
+  });
+
+  if (!res.ok) {
+    throw new Error('AI fout');
+  }
+
+  return await res.json();
 }
 function run(){
   var tk=document.getElementById('tk').value;
@@ -874,19 +891,41 @@ function run(){
   document.getElementById('renteNum').textContent=rMin.toFixed(1)+'% \u2013 '+rMax.toFixed(1)+'%';
   document.getElementById('sterke').innerHTML=sterke.slice(0,4).map(function(p){return '<li>'+p+'</li>';}).join('');
   document.getElementById('aandacht').innerHTML=aandacht.slice(0,4).map(function(p){return '<li>'+p+'</li>';}).join('');
- testBackend()
+var payload = {
+  typeKlant: tk,
+  doel: doel,
+  typeVastgoed: tv,
+  locatie: loc,
+  ltv: ltv.toFixed(1) + '%',
+  lastenquote: dsr.toFixed(0) + '%',
+  financierbaarheid: fin,
+  renteIndicatie: rMin.toFixed(1) + '% – ' + rMax.toFixed(1) + '%',
+  sterkePunten: sterke.slice(0,4),
+  aandachtspunten: aandacht.slice(0,4)
+};
+
+getAIAdvies(payload)
   .then(function(data){
-    document.getElementById('conclusieTxt').textContent =
-      'Backend test geslaagd: ' + data.message;
+
+    document.getElementById('intro').textContent = data.intro;
+
+    document.getElementById('sterke').innerHTML = data.sterke_punten
+      .map(function(p){ return '<li>'+p+'</li>'; }).join('');
+
+    document.getElementById('aandacht').innerHTML = data.aandachtspunten
+      .map(function(p){ return '<li>'+p+'</li>'; }).join('');
+
+    document.getElementById('conclusieTxt').textContent = data.conclusie;
 
     var r=document.getElementById('res');
     r.classList.add('on');
     r.scrollIntoView({behavior:'smooth',block:'start'});
   })
   .catch(function(err){
-    document.getElementById('conclusieTxt').textContent =
-      'Backend test mislukt.';
     console.error(err);
+
+    document.getElementById('conclusieTxt').textContent =
+      'AI-analyse tijdelijk niet beschikbaar.';
 
     var r=document.getElementById('res');
     r.classList.add('on');
