@@ -794,6 +794,11 @@ select.finput option[value=''] { color: var(--ink-4); }
 
 <script>
 function fmt(n){return Math.round(n).toLocaleString('nl-NL');}
+async function testBackend() {
+  const res = await fetch('/api/mb-test');
+  const data = await res.json();
+  return data;
+}
 function run(){
   var tk=document.getElementById('tk').value;
   var doel=document.getElementById('doel').value;
@@ -869,14 +874,24 @@ function run(){
   document.getElementById('renteNum').textContent=rMin.toFixed(1)+'% \u2013 '+rMax.toFixed(1)+'%';
   document.getElementById('sterke').innerHTML=sterke.slice(0,4).map(function(p){return '<li>'+p+'</li>';}).join('');
   document.getElementById('aandacht').innerHTML=aandacht.slice(0,4).map(function(p){return '<li>'+p+'</li>';}).join('');
-  var con;
-  if(fin==='Hoog')con='Met een LTV van '+ltv.toFixed(1)+'% en een gezonde lastenquote is dit dossier goed gepositioneerd. Er zijn naar verwachting meerdere geldverstrekkers die dit dossier willen oppakken, wat ruimte geeft voor gunstige condities.';
-  else if(fin==='Gemiddeld')con='Dit dossier is in beginsel financierbaar. Met een LTV van '+ltv.toFixed(1)+'% en een lastenquote van '+dsr.toFixed(0)+'% zijn de verhoudingen acceptabel. Een gerichte geldverstrekkersselectie is hier doorslaggevend.';
-  else con='Dit dossier kent kenmerken die maatwerk vereisen. Een LTV van '+ltv.toFixed(1)+'% en de specifieke dossierkenmerken vragen om gespecialiseerde geldverstrekkers buiten de reguliere markt.';
-  document.getElementById('conclusieTxt').textContent=con;
-  var r=document.getElementById('res');
-  r.classList.add('on');
-  r.scrollIntoView({behavior:'smooth',block:'start'});
+ testBackend()
+  .then(function(data){
+    document.getElementById('conclusieTxt').textContent =
+      'Backend test geslaagd: ' + data.message;
+
+    var r=document.getElementById('res');
+    r.classList.add('on');
+    r.scrollIntoView({behavior:'smooth',block:'start'});
+  })
+  .catch(function(err){
+    document.getElementById('conclusieTxt').textContent =
+      'Backend test mislukt.';
+    console.error(err);
+
+    var r=document.getElementById('res');
+    r.classList.add('on');
+    r.scrollIntoView({behavior:'smooth',block:'start'});
+  });
 }
 </script>
 </body>
